@@ -1,87 +1,42 @@
-# Windows Enterprise Home Lab
+# Windows enterprise home lab
 
-> Identifying lab hostnames, domain names and private network addresses are anonymized for publication. Technical outcomes are unchanged.
+**Karel Castillo · CompTIA A+ certified · IT support portfolio**
 
-## Overview
+I built a Windows domain on a repurposed MacBook Air and joined two workstations, one physical and one virtual. This personal lab lets me practice a common help desk task — working out whether a sign-in problem involves network access, name resolution or the computer’s trust relationship with the domain.
 
-This repository documents my hands-on IT home lab projects focused on Windows Server administration, Active Directory, networking, PowerShell automation, and IT support.
+**Featured case · [Restoring trust on a Windows 11 workstation](02-active-directory/README.md#repairing-client02)**  
+I repaired the workstation’s secure channel in PowerShell without removing it from the domain. I then verified domain authentication and checked that the trust test returned `True`.
 
-The goal of this lab is to develop practical technical skills by building and managing a small enterprise-style Windows environment from the ground up.
+## Project guide
 
-Each project includes documentation, configuration steps, PowerShell commands, troubleshooting exercises, and screenshots demonstrating the work performed.
+| Project | What I tested | Outcome |
+|---|---|---|
+| [01 · Windows Server installation](01-windows-server-installation/README.md) | Physical installation, Wi-Fi, static IPv4 and connectivity | Server operational. TCP and DNS tests succeeded despite external ping timeouts. |
+| [02 · Active Directory](02-active-directory/README.md) | Domain setup, users, groups, Windows 10 and 11 clients | Both clients passed authentication and trust checks. |
+| [03 · DNS and DHCP](03-dns-and-dhcp/README.md) | Host names, aliases, reverse lookups and client cache | DNS exercises complete. DHCP role installed, service disabled. |
 
-## Lab Environment
+## How the lab connects
 
-| **Component**           | **Configuration**                         |
-| ----------------------- | ------------------------------------------ |
-| Server Operating System | Windows Server 2022 Standard Evaluation   |
-| Physical Client OS      | Windows 10                                 |
-| Virtual Client OS       | Windows 11 Pro                             |
-| Server Hardware         | MacBook Air 6,2 (Early 2014)               |
-| Server RAM              | 8 GB                                       |
-| Server Installation     | Boot Camp                                  |
-| Virtualization          | UTM (Windows 11 client)                           |
-| Domain Name             | lab.example.test                        |
-| Directory Services      | Active Directory Domain Services |
-| Network Services        | AD-integrated DNS; DHCP role installed, testing deferred                     |
-| Administration          | Server Manager and PowerShell              |
+```mermaid
+flowchart TD
+    A["CLIENT01 · Windows 10 · physical"] -->|DNS lookup| D["Windows DNS"]
+    B["CLIENT02 · Windows 11 Pro · UTM VM"] -->|DNS lookup| D
+    A -->|Domain sign-in| S["Active Directory Domain Services"]
+    B -->|Domain sign-in| S
+    subgraph DC["DC01 · Windows Server 2022 · MacBook Air"]
+        D
+        S
+    end
+```
 
-## Projects
+DNS helps a workstation find the domain controller. Active Directory then checks the user’s identity. Both services run on DC01. The arrows show service use. Physical cabling and VM network mode are outside the diagram.
 
-| **Project**                      | **Description**                                        | **Status**  |
-| -------------------------------- | ------------------------------------------------------ | ----------- |
-| [01 - Windows Server Installation](01-windows-server-installation/README.md) | Install and configure Windows Server 2022 | Completed |
-| [02 - Active Directory](02-active-directory/README.md) | Deploy AD DS and integrate domain clients | Completed — both clients verified |
-| [03 - DNS and DHCP](03-dns-and-dhcp/README.md) | DNS administration and DHCP role installation | DNS completed; DHCP testing deferred |
-| 04 - Windows Client Management | Manage domain-joined Windows clients | Domain join completed in Project 02; further work planned |
-| 05 - Group Policy                | Configure centralized client policies                  | Planned     |
-| 06 - File Server                 | Configure shared folders and permissions               | Planned     |
-| 07 - PowerShell                  | Automate common administrative tasks                   | Planned     |
-| 08 - Help Desk Scenarios | Document realistic IT support tickets | CLIENT02 trust repair performed; documentation planned |
-| 09 - Security and Backup         | Practice account security and recovery                 | Planned     |
-| 10 - Remote Administration       | Manage computers remotely                              | Planned     |
+The existing network handles address assignment. I left Windows DHCP disabled to avoid running two competing services. Hostnames, the domain and local addresses in the text are examples.
 
-## Technical Skills
+## Next demonstrations
 
-The lab develops practical experience with the following skills; see project status above for completed work:
+- **04 · Client management** — compare a domain sign-in with a local sign-in and document the difference using `whoami`.
+- **05 · Group Policy** — target a test organizational unit and verify the applied policy with `gpresult`.
+- **06–10 · Roadmap** — file permissions, PowerShell automation, help desk case notes, backup and recovery, and remote administration.
 
-- Windows Server 2022 administration
-- Active Directory user and group management
-- DNS and DHCP configuration
-- Windows client domain integration
-- Group Policy Objects (GPO)
-- File sharing and NTFS permissions
-- PowerShell scripting
-- Network troubleshooting
-- Windows security and administration
-- IT documentation and ticket resolution
-
-## Network Architecture
-
-The current environment includes:
-
-- DC01 — Windows Server 2022 and Active Directory
-- CLIENT01 — Physical Windows 10 domain-joined workstation
-- CLIENT02 — Virtual Windows 11 Pro domain-joined workstation
-
-A network diagram will be added as the lab develops.
-
-## Documentation and Evidence
-
-Each project will contain:
-
-- Project overview and objectives
-- Step-by-step implementation instructions
-- Configuration details
-- PowerShell commands and scripts
-- Troubleshooting documentation
-- Screenshots of completed tasks
-- Verification results
-
-## Learning Approach
-
-This is an ongoing hands-on learning project. Configurations, troubleshooting experiences, and project results will be documented as they are completed.
-
-The objective is to demonstrate practical IT administration skills through real implementation and documented results.
-
-**Project Status:** In Progress
+I keep each project’s README beside its screenshots. I add new project folders as evidence becomes available.
