@@ -1,6 +1,6 @@
 # Project 04 — Windows Client Management and Help Desk Troubleshooting
 
-**Status:** In progress — password reset and account lockout recovery completed.
+**Status:** In progress — password reset, account lockout recovery, and shared folder access with network drive mapping completed.
 
 ## Overview
 
@@ -94,9 +94,60 @@ Get-Date
 
 **Result:** The account was unlocked and access to CLIENT02 was restored.
 
+## Ticket 03 — Shared folder access and NTFS permissions
+
+**Scenario (simulated):** Provide authorized IT staff with access to departmental resources while preventing access by other employees.
+
+### 1. Configure group-based access
+
+Created a Global Security group named `IT-Share-Access` using Active Directory Users and Computers and added John Smith (`jsmith`). Maria Garcia (`mgarcia`) was used as the unauthorized test account.
+
+Created `C:\CompanyShares\IT` and an example resource file, `IT-Resources.txt`.
+
+### 2. Configure NTFS permissions
+
+Disabled inheritance, converted inherited permissions into explicit entries, removed broad user permissions, and configured the following access:
+
+| Principal | NTFS permissions |
+| --- | --- |
+| SYSTEM | Full Control |
+| Administrators | Full Control |
+| IT-Share-Access | Modify |
+
+Applied departmental permissions to the folder, subfolders and files.
+
+### 3. Publish and secure the SMB share
+
+Used Server Manager → File and Storage Services → Shares → New Share → SMB Share – Quick to publish the IT folder. Configured access-based enumeration and SMB encryption, with offline caching disabled.
+
+During verification, corrected the share ACL by removing Everyone and replacing an individual Administrator entry with the Administrators group.
+
+| Principal | Final SMB share permissions |
+| --- | --- |
+| Administrators | Full Control |
+| IT-Share-Access | Change |
+
+The effective network access is constrained by both share and NTFS permissions.
+
+### 4. Verify authorized and unauthorized access
+
+On CLIENT02, signed in as John Smith and mapped the IT share using File Explorer → This PC → Map network drive, selecting drive I: and reconnect at sign-in. The anonymized network path is `\\DC01\IT`.
+
+John Smith opened the shared resources and successfully created a test file. Signed out and tested direct UNC access as Maria Garcia; Windows denied access with a permissions error.
+
+| Test | Observed result |
+| --- | --- |
+| Authorized user — open share and read files | Successful |
+| Authorized user — create a file | Successful |
+| Unauthorized user — direct UNC access | Denied |
+
+The access tests occurred during the exercise; the final tightened share ACL was documented afterward. File deletion and a separate post-correction access retest were not documented.
+
+**Security practice:** Assign permissions to security groups rather than individual employees, use least privilege, and test both permitted and denied access. A mapped drive is specific to a user session/profile and its absence alone does not prove access is denied.
+
 ## Evidence
 
-Sanitized screenshots documenting the two completed help desk tickets.
+Sanitized screenshots documenting the three completed help desk tickets.
 
 ### 01 — Successful password reset confirmation
 
@@ -126,6 +177,30 @@ Sanitized screenshots documenting the two completed help desk tickets.
 
 ![Successful login after account recovery](screenshots/07-successful-login-after-unlock.png)
 
+### 08 — AD security group membership
+
+![AD security group membership](screenshots/08-file-share-security-group.png)
+
+### 09 — NTFS permissions configuration
+
+![NTFS permissions configuration](screenshots/09-ntfs-permissions-configured.png)
+
+### 10 — Final SMB share permissions
+
+![Final SMB share permissions](screenshots/10-smb-share-permissions.png)
+
+### 11 — SMB share created in Server Manager
+
+![SMB share created in Server Manager](screenshots/11-smb-share-created.png)
+
+### 12 — Unauthorized access denied
+
+![Unauthorized access denied](screenshots/12-unauthorized-access-denied.png)
+
+### 13 — Authorized access and mapped drive
+
+![Authorized access and mapped drive](screenshots/13-authorized-access-success.png)
+
 ## Skills demonstrated
 
 - Active Directory password resets and forced password changes
@@ -134,11 +209,12 @@ Sanitized screenshots documenting the two completed help desk tickets.
 - Distinguishing a client-side symptom from the actual account state
 - End-user sign-in verification
 - Help desk ticket documentation and security-aware troubleshooting
+- AD security group management and least-privilege access
+- SMB file sharing and NTFS permissions
+- Network drive mapping and authorized/unauthorized access testing
 
 ## Next exercises
 
-- Shared folder access and NTFS permissions
-- Network drive mapping
 - Group Policy troubleshooting
 - Remote client administration and connectivity troubleshooting
 
