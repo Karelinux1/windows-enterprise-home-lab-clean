@@ -96,18 +96,35 @@ Get-Date
 
 ## Evidence
 
-The following sanitized screenshots were prepared for this project; image upload is pending.
+Sanitized screenshots documenting the two completed help desk tickets.
 
-| Screenshot filename | Demonstrates |
-| --- | --- |
-| `02-password-change-required.png` | Password change prompt |
-| `03-successful-domain-login.png` | User identity and client hostname |
-| `04-account-lockout-policy.png` | Policy before and after configuration |
-| `05-domain-account-locked.png` | Confirmed lockout and five bad password attempts |
-| `06-domain-account-unlocked.png` | Unlock command and successful verification |
-| `07-successful-login-after-unlock.png` | Restored workstation access |
+### 01 — Successful password reset confirmation
 
-The password reset confirmation screenshot (01) was not included in the supplied archive.
+![Successful password reset confirmation](screenshots/01-password-reset-success.png)
+
+### 02 — Required password change at next sign-in
+
+![Required password change at next sign-in](screenshots/02-password-change-required.png)
+
+### 03 — Successful domain login verification
+
+![Successful domain login verification](screenshots/03-successful-domain-login.png)
+
+### 04 — Account lockout policy configuration
+
+![Account lockout policy configuration](screenshots/04-account-lockout-policy.png)
+
+### 05 — Confirmed account lockout
+
+![Confirmed account lockout](screenshots/05-domain-account-locked.png)
+
+### 06 — Account unlock and verification
+
+![Account unlock and verification](screenshots/06-domain-account-unlocked.png)
+
+### 07 — Successful login after account recovery
+
+![Successful login after account recovery](screenshots/07-successful-login-after-unlock.png)
 
 ## Skills demonstrated
 
