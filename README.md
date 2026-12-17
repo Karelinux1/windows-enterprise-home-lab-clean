@@ -33,7 +33,7 @@ Each project includes documentation, configuration steps, PowerShell commands, t
 | [01 - Windows Server Installation](01-windows-server-installation/README.md) | Install and configure Windows Server 2022 | Completed |
 | [02 - Active Directory](02-active-directory/README.md) | Deploy AD DS and integrate domain clients | Completed — both clients verified |
 | [03 - DNS and DHCP](03-dns-and-dhcp/README.md) | DNS administration and DHCP role installation | DNS completed; DHCP testing deferred |
-| 04 - Windows Client Management | Manage domain-joined Windows clients | Domain join completed in Project 02; further work planned |
+| [04 - Windows Client Management and Help Desk Troubleshooting](04-windows-client-management/README.md) | Password resets, account lockout recovery, and client support | In progress — first two scenarios completed |
 | 05 - Group Policy                | Configure centralized client policies                  | Planned     |
 | 06 - File Server                 | Configure shared folders and permissions               | Planned     |
 | 07 - PowerShell                  | Automate common administrative tasks                   | Planned     |
